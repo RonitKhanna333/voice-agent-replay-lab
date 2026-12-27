@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "public": true,
+  "buildCommand": "node test.cjs",
+  "outputDirectory": "."
+}

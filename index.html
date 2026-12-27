@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice agent replay lab</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="simulator.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Voice agent replay lab</h1>
+    <p>Compare two rescheduling policies against the same simulated clinic call.</p>
+  </header>
+
+  <section class="panel" aria-labelledby="suite-title">
+    <h2 id="suite-title">Regression suite</h2>
+    <p class="muted" id="suite-size"></p>
+    <button id="export" type="button" class="secondary">Download evaluation JSON</button>
+    <div class="scroll"><table>
+      <thead><tr><th scope="col">Metric</th><th scope="col">Baseline</th><th scope="col">Verify before confirming</th></tr></thead>
+      <tbody id="metrics"></tbody>
+    </table></div>
+  </section>
+
+  <section aria-labelledby="replay-title">
+    <h2 id="replay-title">Compare a call</h2>
+    <div class="controls">
+      <label>Scenario <select id="case"></select></label>
+      <label>Timing variant <select id="trial"></select></label>
+      <button id="play" type="button">Play timeline</button>
+      <button id="full" type="button" class="secondary">Show full trace</button>
+    </div>
+    <div class="scrub">
+      <label for="time">Replay position</label>
+      <input id="time" type="range" min="0" step="1">
+      <output id="clock" for="time"></output>
+    </div>
+    <div id="compare" class="compare"></div>
+  </section>
+</main>
+</body>
+</html>
