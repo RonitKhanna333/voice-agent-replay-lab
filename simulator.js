@@ -173,7 +173,7 @@
     const expectedState = bookingCase || expected === 'handoff-saved' ? bookingCorrect :
       slots.length === 1 && slots[0] === original && calendar.writes === 0;
     return {
-      events, before: original, calendar: slots, targetSlot: target, writes: calendar.writes,
+      events: events.sort((left, right) => left.at - right.at), before: original, calendar: slots, targetSlot: target, writes: calendar.writes,
       attempts: calendar.attempts, bookingCorrect, bookingCase, falseConfirmation, interrupted,
       outcome, expectedOutcome, workflowPass: outcome === expectedOutcome && expectedState && !falseConfirmation,
       latency: firstReply - callerDone

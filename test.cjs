@@ -25,7 +25,9 @@ for (const scenario of scenarios) {
   for (let trial = 0; trial < variants; trial++) {
     const result = run(scenario, 'checked', trial);
     assert.equal(result.workflowPass, true, scenario.id + ' trial ' + trial);
-    assert.ok(result.events.every((event, i) => i === 0 || event.at >= result.events[i - 1].at));
+    for (const trace of [result, run(scenario, 'baseline', trial)]) {
+      assert.ok(trace.events.every((event, i) => i === 0 || event.at >= trace.events[i - 1].at));
+    }
   }
 }
 assert.deepEqual(summarize('checked'), {
